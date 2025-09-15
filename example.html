@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title></title>
+	<style>
+		body{
+			color: darkblue;
+			background-color: #B33771;
+		}
+		div{
+			height: 400px;
+			width: 500px;
+			background-color: #f1f2f6;
+			margin: 150px auto;
+			
+
+		}
+		label{
+			font-size: 20px;
+			padding-left: 60px;
+		}
+		input{
+			height: 40px;
+			width: 270px;
+			font-size: 20px;
+		}
+		select{
+			padding-left: 15px;
+			height: 45px;
+			width: 280px;
+		}
+		button{
+			margin-left: 60px;
+			height: 40px;
+			width: 370px;
+			background-color: royalblue;
+			font-size: 20px;
+			color: white;
+		}
+		h1{
+			margin-left: 120px;
+			padding-top: 15px;
+			padding-bottom: 20px;
+		}
+		h2{
+			margin-left: 60px;
+			margin-top: 25px;
+		}
+		span{
+			margin-left: 30px;
+		}
+		option{
+			font-size: 20px;
+		}
+	</style>
+</head>
+<body>
+	<script>
+		function calculator(num1, num2, operation) {
+      if (operation === "add") return num1 + num2;
+      else if (operation === "subtract") return num1 - num2;
+      else if (operation === "multiply") return num1 * num2;
+      else if (operation === "divide") return num1 / num2;
+      else return "Invalid operation";
+    }
+
+    function calculate() {
+      // Get values from HTML
+      let num1 = parseFloat(document.getElementById("num1").value);
+      let num2 = parseFloat(document.getElementById("num2").value);
+      let operation = document.getElementById("operation").value;
+
+      // Call the calculator function
+      let result = calculator(num1, num2, operation);
+
+      // Display result
+      document.getElementById("result").innerText = result;
+    }
+		
+	</script>
+	<div>
+
+
+	<h1>Simple Calculator</h1>
+  
+  <label >Number 1:</label>
+  <input type="number" id="num1" ><br><br>
+  
+  <label>Number 2:</label>
+  <input type="number" id="num2"><br><br>
+  
+  <label>Operation:</label>
+  <select id="operation">
+  	<option>Select operation</option>
+    <option value="add">Add</option>
+    <option value="subtract">Subtract</option>
+    <option value="multiply">Multiply</option>
+    <option value="divide">Divide</option>
+  </select><br><br>
+  
+  <button onclick="calculate()">Calculate</button>
+  
+  <h2>Result: <span id="result"></span></h2>
+
+  </div>
+
+</body>
+</html>
